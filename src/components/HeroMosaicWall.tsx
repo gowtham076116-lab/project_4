@@ -110,10 +110,10 @@ export const HeroMosaicWall: React.FC<HeroMosaicWallProps> = React.memo(
           style={{ perspective: '1100px' }}
         >
           <div
-            className="w-full flex flex-col gap-2.5 sm:gap-3"
+            className="w-full flex flex-col gap-2.5 sm:gap-3 -translate-y-4 md:translate-y-0"
             style={{
-              transform: 'rotateX(26deg) scale(1.16)',
-              transformOrigin: '50% 52%',
+              transform: 'rotateX(26deg) scale(1.20)',
+              transformOrigin: '50% 50%',
             }}
           >
             {marqueeRows.map((rowTiles, rowIdx) => (
@@ -157,7 +157,7 @@ export const HeroMosaicWall: React.FC<HeroMosaicWallProps> = React.memo(
                             onBlur={() => setHoveredTile(null)}
                             aria-label={`${tile.label} — ${tile.category}`}
                             style={{ contain: 'layout style' }}
-                            className={`relative w-[150px] sm:w-[195px] md:w-[225px] lg:w-[245px] aspect-[10/11] md:aspect-[5/4] shrink-0 rounded-lg sm:rounded-xl overflow-hidden text-left border transition-[transform,opacity,border-color] duration-250 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                            className={`relative w-[172px] sm:w-[198px] md:w-[225px] lg:w-[245px] aspect-[10/12] md:aspect-[5/4] shrink-0 rounded-lg sm:rounded-xl overflow-hidden text-left border transition-[transform,opacity,border-color] duration-250 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                               isHovered
                                 ? 'border-white/95 opacity-100 scale-[1.03] z-20 shadow-[0_16px_42px_rgba(0,0,0,0.75)]'
                                 : isDimmed

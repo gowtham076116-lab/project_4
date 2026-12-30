@@ -22,6 +22,7 @@ const CoverflowDeckInner: React.FC<CoverflowDeckProps> = ({
   const [activeIndex, setActiveIndex] = useState(0)
   const [hasEntered, setHasEntered] = useState(false)
   const [showWireframes, setShowWireframes] = useState(false)
+  const [isStageHovered, setIsStageHovered] = useState(false)
   const wheelCooldownRef = useRef<number>(0)
   const dragStartRef = useRef<{ x: number; y: number; active: boolean } | null>(null)
   const didDragRef = useRef(false)
@@ -82,6 +83,19 @@ const CoverflowDeckInner: React.FC<CoverflowDeckProps> = ({
       if (wireTimer !== undefined) window.clearTimeout(wireTimer)
     }
   }, [])
+
+  // Auto-slide every 5 seconds while this deck is active in viewport (pauses on hover & reduced motion)
+  useEffect(() => {
+    if (!isActiveDeck || isStageHovered || total <= 1) return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % total)
+    }, 5000)
+
+    return () => window.clearInterval(timer)
+  }, [isActiveDeck, isStageHovered, activeIndex, total])
 
   // Keyboard Left/Right navigation when this deck is active in viewport
   useEffect(() => {
@@ -229,6 +243,8 @@ const CoverflowDeckInner: React.FC<CoverflowDeckProps> = ({
         className="relative z-20 flex-1 flex items-center justify-center my-6 sm:my-8 select-none"
         style={{ perspective: '1300px', touchAction: 'pan-y' }}
         onWheel={handleWheel}
+        onPointerEnter={() => setIsStageHovered(true)}
+        onPointerLeave={() => setIsStageHovered(false)}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
