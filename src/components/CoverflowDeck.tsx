@@ -266,7 +266,7 @@ const CoverflowDeckInner: React.FC<CoverflowDeckProps> = ({
             const isVisibleSlot = absOffset <= 4
 
             const cardDimensions = isLandscape
-              ? 'w-[295px] sm:w-[460px] md:w-[560px] aspect-[16/10]'
+              ? 'w-[318px] sm:w-[460px] md:w-[560px] aspect-[16/11] sm:aspect-[16/10]'
               : 'w-[235px] sm:w-[290px] md:w-[325px] aspect-[3/4]'
 
             return (

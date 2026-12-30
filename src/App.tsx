@@ -32,6 +32,8 @@ export function App() {
   const navVisibleRef = useRef(false)
   const heroCoveredRef = useRef(false)
   const activeDeckRef = useRef<DeckId | 'hero'>('hero')
+  const savedScrollYRef = useRef<number | null>(null)
+  const hasOverlayHistoryRef = useRef(false)
 
   // Transition Loader + Detail View state
   const [pendingCardId, setPendingCardId] = useState<string | null>(null)
@@ -133,16 +135,47 @@ export function App() {
     }
   }, [syncScrollState])
 
-  // Pause Lenis scrolling when modal/drawer/detail overlay is open
+  // Pause Lenis scrolling & preserve exact scroll position + Android/browser Back button support when an overlay is open
   useEffect(() => {
     const lenis = lenisRef.current
-    if (!lenis) return
     if (isOverlayActive) {
-      lenis.stop()
+      if (savedScrollYRef.current === null) {
+        savedScrollYRef.current = window.scrollY
+      }
+      if (!hasOverlayHistoryRef.current) {
+        window.history.pushState({ mardisOverlay: true }, '')
+        hasOverlayHistoryRef.current = true
+      }
+      lenis?.stop()
     } else {
-      lenis.start()
+      const restoreY = savedScrollYRef.current
+      savedScrollYRef.current = null
+      hasOverlayHistoryRef.current = false
+      lenis?.start()
+      if (restoreY !== null && Math.abs(window.scrollY - restoreY) > 4) {
+        if (lenis) {
+          lenis.scrollTo(restoreY, { immediate: true, force: true })
+        } else {
+          window.scrollTo(0, restoreY)
+        }
+      }
     }
   }, [isOverlayActive])
+
+  // Intercept browser / mobile hardware Back button to close active overlay instead of resetting to page 1
+  useEffect(() => {
+    const handlePopState = () => {
+      if (!hasOverlayHistoryRef.current) return
+      hasOverlayHistoryRef.current = false
+      setAuditOpen(false)
+      setOpenCardId(null)
+      setPendingCardId(null)
+      setDirectoryOpen(false)
+      setMenuOpen(false)
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   const activeAccent = useMemo(() => {
     if (activeDeckId === 'hero') return '#0C0A09'

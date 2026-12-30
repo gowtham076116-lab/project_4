@@ -155,7 +155,12 @@
 }
 
 .hero-marquee-row-3 {
-  animation: hero-marquee-left 54s linear infinite;
+  animation: hero-marquee-left 52s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-row-4 {
+  animation: hero-marquee-right 60s linear infinite;
   will-change: transform;
 }
 
@@ -191,7 +196,8 @@
   .animate-telemetry-in,
   .hero-marquee-row-1,
   .hero-marquee-row-2,
-  .hero-marquee-row-3 {
+  .hero-marquee-row-3,
+  .hero-marquee-row-4 {
     animation: none !important;
   }
 }
